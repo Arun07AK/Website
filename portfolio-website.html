@@ -72,7 +72,7 @@
                     </div>
                 </div>
                 <div class="about-image">
-                    <img src="Ak.jpg" alt="Your Name">
+                    <img src="Ak.jpg" alt="Arun AK">
                 </div>
             </div>
         </div>
@@ -85,7 +85,6 @@
             <div class="projects-grid">
                 <!-- Project 1 -->
                 <div class="project-card">
-                    <div class="project-image" style="background-image: url('/api/placeholder/400/200')"></div>
                     <div class="project-info">
                         <h3 class="project-title">Ai powered personal stylist</h3>
                         <p class="project-description">a React-based web application for an AI-powered outfit recommendation system.</p>
@@ -96,23 +95,21 @@
                             <span>React</span>
                         </div>
                         <div class="project-links">
-                            <a href="#" class="project-btn github-btn">GitHub</a>
-                            <a href="#" class="project-btn demo-btn">Live Demo</a>
+                            <span class="project-btn github-btn">GitHub</span>
+                            <span class="project-btn demo-btn">Live Demo</span>
                         </div>
                     </div>
                 </div>
 
-                <!-- Project 2 -->
-                <div class="project-card">
-                    <div class="project-image" style="background-image: url('/api/placeholder/400/200')"></div>
+                <!-- Project 2: hidden until it has something to show -->
+                <div class="project-card" hidden>
                     <div class="project-info">
 
                     </div>
                 </div>
 
-                <!-- Project 3 -->
-                <div class="project-card">
-                    <div class="project-image" style="background-image: url('/api/placeholder/400/200')"></div>
+                <!-- Project 3: hidden until it has something to show -->
+                <div class="project-card" hidden>
                     <div class="project-info">
                        
                        
@@ -126,7 +123,7 @@
     <section id="contact" class="contact">
         <div class="container">
             <h2 class="section-title">Get In Touch</h2>
-            <form class="contact-form">
+            <form class="contact-form" action="mailto:arunarjunan9083@gmail.com">
                 <div class="form-group">
                     <label for="name">Name</label>
                     <input type="text" id="name" class="form-control" required>
@@ -175,6 +172,16 @@
                     nav.classList.remove('nav-open');
                 }
             });
+        });
+
+        // There is no server behind this page, so the form opens the visitor's
+        // mail app with the message filled in, ready to send.
+        document.querySelector('.contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const field = id => document.getElementById(id).value;
+            const subject = `Message from ${field('name')}`;
+            const body = `${field('message')}\n\n${field('name')}\n${field('email')}`.replace(/\r?\n/g, '\r\n');
+            location.href = `${this.action}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
         });
     </script>
 </body>
