@@ -36,3 +36,7 @@ test('sending the form opens an email with the message filled in', () => {
   assert.equal(mail.searchParams.get('subject'), 'Message from Test & Person');
   assert.equal(mail.searchParams.get('body'), 'Hello,\r\nis 50% #1?\r\n\r\nTest & Person\r\nvisitor@example.com');
 });
+
+test('no template placeholders are left', () => {
+  assert.doesNotMatch(html, /\/api\/placeholder|Your Name/);
+});
