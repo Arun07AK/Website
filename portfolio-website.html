@@ -126,7 +126,7 @@
     <section id="contact" class="contact">
         <div class="container">
             <h2 class="section-title">Get In Touch</h2>
-            <form class="contact-form">
+            <form class="contact-form" action="mailto:arunarjunan9083@gmail.com">
                 <div class="form-group">
                     <label for="name">Name</label>
                     <input type="text" id="name" class="form-control" required>
@@ -175,6 +175,16 @@
                     nav.classList.remove('nav-open');
                 }
             });
+        });
+
+        // There is no server behind this page, so the form opens the visitor's
+        // mail app with the message filled in, ready to send.
+        document.querySelector('.contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const field = id => document.getElementById(id).value;
+            const subject = `Message from ${field('name')}`;
+            const body = `${field('message')}\n\n${field('name')}\n${field('email')}`.replace(/\r?\n/g, '\r\n');
+            location.href = `${this.action}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
         });
     </script>
 </body>
