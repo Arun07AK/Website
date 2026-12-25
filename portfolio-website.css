@@ -276,6 +276,12 @@
         text-decoration: none;
     }
 
+    /* A button with no address yet is a span: greyed, so it doesn't look clickable */
+    span.project-btn, span.project-btn:hover {
+        opacity: 0.45;
+        cursor: default;
+    }
+
     /* Contact Section */
     .contact {
         padding: 100px 0;
